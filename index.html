@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOMINO BLACK V2 | Best Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            background: #000;
+            overflow: hidden;
+            color: #f87171;
+        }
+
+        /* Partículas estilo espacio */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #f87171;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-black-red {
+            background: #000;
+            border: 2px solid #f87171;
+            color: #fff;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-black-red:hover {
+            background: #1f1f1f;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #c084fc, #f9a8d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Icono Discord */
+        .discord-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 20;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .discord-icon:hover {
+            transform: scale(1.2);
+        }
+
+        /* Hacker Text Animation */
+        .hacker-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #f87171;
+            white-space: pre;
+            overflow: hidden;
+            border-right: 2px solid #f87171;
+            animation: blink-caret 0.7s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            50% { border-color: transparent; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Partículas Canvas -->
+    <canvas id="particles"></canvas>
+
+    <!-- Discord Icon -->
+    <a href="https://discord.gg/fKCxZ6MMfQ" target="_blank" rel="noopener noreferrer">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png" class="discord-icon" alt="Discord">
+    </a>
+
+    <!-- Header -->
+    <header class="p-4 text-center relative z-10">
+        <h1 class="text-4xl font-bold gradient-text">DOMINO BLACK V2</h1>
+        <p class="hacker-text mt-2">Booting system...  ████</p>
+    </header>
+
+    <!-- Card -->
+    <main class="flex justify-center items-center min-h-screen relative z-10">
+        <div class="card">
+            <h2 class="text-2xl font-bold mb-4" style="color: #f87171;">Best Website</h2>
+            <a href="https://goo.su/iCywx" target="_blank" rel="noopener noreferrer" class="btn-black-red">
+                ENTER...
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Partículas estilo espacio cayendo
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        let particlesArray = [];
+        const particlesCount = 200;
+
+        function initCanvas() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            particlesArray = [];
+            for (let i = 0; i < particlesCount; i++) {
+                particlesArray.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    size: Math.random() * 2 + 1,
+                    speedY: Math.random() * 1.5 + 0.5,
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    color: 'rgba(248,113,113,' + Math.random() + ')'
+                });
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(0, 0, w, h);
+            particlesArray.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+
+                if (p.y > h) p.y = 0;
+                if (p.x > w) p.x = 0;
+                if (p.x < 0) p.x = w;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        animate();
+    </script>
+</body>
+</html>
